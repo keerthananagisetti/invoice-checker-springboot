@@ -1,0 +1,34 @@
+{
+  "document_type": "credit_note",
+  "vendor_name": "Office Supplies Ltd",
+  "vendor_address": "12 Mill Lane, Leeds LS1 4AB",
+  "vendor_vat_number": "GB 123 4567 89",
+  "invoice_number": "CN-0098",
+  "po_number": null,
+  "invoice_date": "2026-11-25",
+  "due_date": null,
+  "payment_terms": null,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Returned: ballpoint pens, box of 50",
+      "quantity": 10,
+      "unit_price": -2,
+      "line_total": -20
+    }
+  ],
+  "subtotal": -20,
+  "tax_rate_percent": 20,
+  "tax_amount": -4,
+  "total": -24,
+  "bank_sort_code": null,
+  "bank_account_number": null,
+  "field_confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "total": "high"
+  },
+  "reader_notes": [
+    "Credit note against invoice INV-10421."
+  ]
+}

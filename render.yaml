@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: invoice-checker
+    runtime: docker
+    plan: free
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false        # set in the Render dashboard; leave empty for demo mode
+      - key: HIGH_VALUE_THRESHOLD
+        value: "10000"

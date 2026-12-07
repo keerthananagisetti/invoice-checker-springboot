@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "vendor_name": "Bright Lights Electrical",
+  "vendor_address": "8 Station Rd, York YO1 6HD",
+  "vendor_vat_number": "GB 555 1212 34",
+  "invoice_number": "BL-7781",
+  "po_number": null,
+  "invoice_date": "2026-11-20",
+  "due_date": "2026-12-20",
+  "payment_terms": null,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "LED panel replacement, Library 1st floor",
+      "quantity": 4,
+      "unit_price": 120,
+      "line_total": 480
+    },
+    {
+      "description": "Call-out charge",
+      "quantity": 1,
+      "unit_price": 95,
+      "line_total": 95
+    }
+  ],
+  "subtotal": 575,
+  "tax_rate_percent": 20,
+  "tax_amount": 115,
+  "total": 700,
+  "bank_sort_code": null,
+  "bank_account_number": null,
+  "field_confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "subtotal": "high",
+    "tax_amount": "high",
+    "total": "high"
+  },
+  "reader_notes": []
+}

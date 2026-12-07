@@ -1,0 +1,45 @@
+{
+  "document_type": "invoice",
+  "vendor_name": "Hillside Hardware",
+  "vendor_address": "14 Quarry Rd, Northgate NG5 2TT",
+  "vendor_vat_number": "GB 246 8101 21",
+  "invoice_number": "HH-5521",
+  "po_number": "PO-56002",
+  "invoice_date": "2026-11-26",
+  "due_date": null,
+  "payment_terms": null,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Padlock, 50mm brass",
+      "quantity": 6,
+      "unit_price": 12.5,
+      "line_total": 75
+    },
+    {
+      "description": "Security chain 1.5m",
+      "quantity": 2,
+      "unit_price": 18.75,
+      "line_total": 37.5
+    }
+  ],
+  "subtotal": 112.5,
+  "tax_rate_percent": 20,
+  "tax_amount": 22.5,
+  "total": 135,
+  "bank_sort_code": "30-90-12",
+  "bank_account_number": "22113344",
+  "field_confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "subtotal": "high",
+    "tax_amount": "high",
+    "total": "high",
+    "bank_sort_code": "medium",
+    "bank_account_number": "medium"
+  },
+  "reader_notes": [
+    "Phone photo taken at an angle; the lower right of the page is in shadow."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "document_type": "invoice",
+  "vendor_name": "Northern Print Services Ltd",
+  "vendor_address": "40 Canal Wharf, Leeds LS11 5PZ",
+  "vendor_vat_number": "GB 314 1592 65",
+  "invoice_number": "NPS-3390",
+  "po_number": "PO-55977",
+  "invoice_date": "2026-11-18",
+  "due_date": "2026-12-18",
+  "payment_terms": null,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "A5 leaflets, recycling campaign",
+      "quantity": 5000,
+      "unit_price": 0.04,
+      "line_total": 200
+    },
+    {
+      "description": "A3 posters, recycling campaign",
+      "quantity": 200,
+      "unit_price": 0.85,
+      "line_total": 170
+    },
+    {
+      "description": "Business cards, Parks team",
+      "quantity": 2000,
+      "unit_price": 0.03,
+      "line_total": 60
+    },
+    {
+      "description": "Pull-up banner 2m",
+      "quantity": 2,
+      "unit_price": 45,
+      "line_total": 90
+    },
+    {
+      "description": "Booklets 24pp, Council Tax guide",
+      "quantity": 300,
+      "unit_price": 1.2,
+      "line_total": 360
+    },
+    {
+      "description": "DL envelopes, printed",
+      "quantity": 1000,
+      "unit_price": 0.05,
+      "line_total": 50
+    },
+    {
+      "description": "Design work (hours)",
+      "quantity": 6,
+      "unit_price": 35,
+      "line_total": 210
+    },
+    {
+      "description": "Delivery to Civic Centre",
+      "quantity": 1,
+      "unit_price": 25,
+      "line_total": 25
+    }
+  ],
+  "subtotal": 1165,
+  "tax_rate_percent": 20,
+  "tax_amount": 233,
+  "total": 1398,
+  "bank_sort_code": "60-83-71",
+  "bank_account_number": "70707070",
+  "field_confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "due_date": "high",
+    "subtotal": "high",
+    "tax_amount": "high",
+    "total": "high",
+    "bank_sort_code": "high",
+    "bank_account_number": "high"
+  },
+  "reader_notes": []
+}

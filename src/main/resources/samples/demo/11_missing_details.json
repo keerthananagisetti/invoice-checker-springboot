@@ -1,0 +1,34 @@
+{
+  "document_type": "invoice",
+  "vendor_name": "Riverside Cleaning",
+  "vendor_address": null,
+  "vendor_vat_number": null,
+  "invoice_number": null,
+  "po_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Office cleaning, Civic Centre annexe, November",
+      "quantity": 1,
+      "unit_price": 480,
+      "line_total": 480
+    }
+  ],
+  "subtotal": null,
+  "tax_rate_percent": null,
+  "tax_amount": null,
+  "total": 480,
+  "bank_sort_code": "11-22-33",
+  "bank_account_number": "44556677",
+  "field_confidence": {
+    "vendor_name": "high",
+    "total": "high"
+  },
+  "reader_notes": [
+    "No invoice number or invoice date is shown on the document.",
+    "Supplier states it is not VAT registered."
+  ]
+}

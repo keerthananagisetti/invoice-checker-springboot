@@ -1,0 +1,11 @@
+target/
+data/
+.idea/
+*.iml
+.env
+.env.*
+*.zip
+*.mv.db
+*.trace.db
+*.lock.db
+*.h2.db

@@ -1,0 +1,37 @@
+{
+  "document_type": "invoice",
+  "vendor_name": "City Catering Co",
+  "vendor_address": "3 Market St, Northgate NG2 3CD",
+  "vendor_vat_number": "GB 777 8888 99",
+  "invoice_number": "CC-2231",
+  "po_number": null,
+  "invoice_date": "2026-11-28",
+  "due_date": "2026-12-28",
+  "payment_terms": null,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Civic reception buffet, 85 covers",
+      "quantity": 1,
+      "unit_price": 1208.33,
+      "line_total": 1208.33
+    }
+  ],
+  "subtotal": 1208.33,
+  "tax_rate_percent": 20,
+  "tax_amount": 241.67,
+  "total": 1540,
+  "bank_sort_code": null,
+  "bank_account_number": null,
+  "field_confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "subtotal": "high",
+    "tax_amount": "high",
+    "total": "low"
+  },
+  "reader_notes": [
+    "Printed total of 1,450.00 is struck through and 1,540.00 handwritten beside it, annotated 'extra staff - J.'"
+  ]
+}

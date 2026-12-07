@@ -1,0 +1,37 @@
+{
+  "document_type": "invoice",
+  "vendor_name": "Atlantic Software Ltd",
+  "vendor_address": "Block C, Grand Canal Quay, Dublin 2, Ireland",
+  "vendor_vat_number": "IE 9876543W",
+  "invoice_number": "AS-2026-044",
+  "po_number": "PO-55990",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": null,
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Room booking software licence, annual (seats)",
+      "quantity": 25,
+      "unit_price": 40,
+      "line_total": 1000
+    }
+  ],
+  "subtotal": 1000,
+  "tax_rate_percent": 23,
+  "tax_amount": 230,
+  "total": 1230,
+  "bank_sort_code": null,
+  "bank_account_number": null,
+  "field_confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "subtotal": "high",
+    "tax_amount": "high",
+    "total": "high"
+  },
+  "reader_notes": [
+    "Payment is by IBAN (IE29 AIBK 9311 5212 3456 78); there is no UK sort code or account number."
+  ]
+}

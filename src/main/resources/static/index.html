@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Checker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f4fd1'/%3E%3Cpath d='M9 5h10l5 5v17H9z' fill='white'/%3E%3Cpath d='M19 5v5h5M12 15h9M12 19h9M12 23h6' fill='none' stroke='%231f4fd1' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d9dde3; --bg:#f6f7f9; --ok:#1d7a46; --okbg:#e6f4ec;
+          --warn:#8a5a00; --warnbg:#fff4d6; --bad:#b42318; --badbg:#fde8e6; --accent:#1f4fd1; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:12px 24px; display:flex; gap:16px; align-items:center; }
+  header h1 { font-size:18px; margin:0; }
+  header .mode { margin-left:auto; font-size:13px; color:var(--muted); }
+  main { display:grid; grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.2fr); gap:20px; padding:20px 24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  #drop { border:2px dashed var(--line); border-radius:8px; padding:24px; text-align:center; color:var(--muted); cursor:pointer; }
+  #drop.over { border-color:var(--accent); background:#eef3ff; }
+  #preview { margin-top:14px; height:70vh; border:1px solid var(--line); border-radius:6px; background:#fafafa; overflow:auto; }
+  #preview iframe, #preview img { width:100%; height:100%; border:0; object-fit:contain; }
+  .samples { font-size:13px; margin-top:10px; color:var(--muted); }
+  .samples button { font-size:12px; margin:2px; }
+  button { font:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .banner { padding:12px 14px; border-radius:6px; font-weight:600; margin-bottom:12px; }
+  .READY { background:var(--okbg); color:var(--ok); }
+  .NEEDS_REVIEW { background:var(--warnbg); color:var(--warn); }
+  .BLOCKED { background:var(--badbg); color:var(--bad); }
+  .banner small { display:block; font-weight:400; }
+  ul.issues { list-style:none; padding:0; margin:0 0 14px; }
+  ul.issues li { padding:6px 10px; border-left:4px solid; margin-bottom:4px; background:#fafbfc; font-size:14px; }
+  li.BLOCK { border-color:var(--bad); } li.REVIEW { border-color:#e0a100; } li.INFO { border-color:var(--line); color:var(--muted); }
+  .grid { display:grid; grid-template-columns: 150px 1fr; gap:6px 10px; align-items:center; }
+  .grid label { font-size:13px; color:var(--muted); }
+  input { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:5px; width:100%; }
+  input.flag-BLOCK { border-color:var(--bad); background:var(--badbg); }
+  input.flag-REVIEW { border-color:#e0a100; background:var(--warnbg); }
+  table { width:100%; border-collapse:collapse; margin-top:8px; font-size:14px; }
+  th, td { border-bottom:1px solid var(--line); padding:4px; text-align:left; }
+  td input { padding:3px 5px; }
+  td.num input { text-align:right; }
+  .row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; align-items:center; }
+  .muted { color:var(--muted); font-size:13px; }
+  .err { color:var(--bad); margin-top:8px; }
+  .hidden { display:none; }
+  #approved table td { font-size:13px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } #preview { height:45vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Invoice Checker</h1>
+  <span class="muted">AI reads the invoice; rules decide what's safe; a clerk approves.</span>
+  <span class="mode" id="mode"></span>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Upload an invoice</h2>
+    <div id="drop" tabindex="0" role="button" aria-label="Upload invoice">
+      Drop a PDF / PNG / JPEG here or click to choose
+      <input type="file" id="file" accept="application/pdf,image/png,image/jpeg,image/webp" class="hidden">
+    </div>
+    <div class="samples" id="samples">Try a test invoice:</div>
+    <div id="preview"></div>
+  </section>
+
+  <section>
+    <div class="card" id="empty"><p class="muted">Results appear here after upload. Nothing is approved automatically.</p></div>
+    <div class="card hidden" id="busy"><p>Reading invoice… (usually 5–20 seconds)</p></div>
+    <div class="card hidden" id="result">
+      <div id="banner" class="banner"></div>
+      <ul class="issues" id="issues"></ul>
+
+      <h2>2. Check the extracted fields</h2>
+      <p class="muted">Highlighted fields have a problem. Correct any value against the document, then press “Re-check”.</p>
+      <div class="grid" id="fields"></div>
+      <h2 style="margin-top:14px">Line items</h2>
+      <table id="lines"><thead><tr><th>Description</th><th>Qty</th><th>Unit £</th><th>Line £</th></tr></thead><tbody></tbody></table>
+      <div class="row"><button id="recheck">Re-check after edits</button><span class="muted" id="meta"></span></div>
+
+      <h2 style="margin-top:18px">3. Decision</h2>
+      <div class="row">
+        <input id="clerk" placeholder="Your name / staff ID" style="max-width:200px">
+        <input id="note" placeholder="What did you check? (required if there are warnings)" style="flex:1; min-width:200px">
+      </div>
+      <div class="row">
+        <button class="primary" id="approve">Approve for payment</button>
+        <span class="muted" id="approveHint"></span>
+      </div>
+      <div class="err" id="err"></div>
+    </div>
+
+    <div class="card" id="approved" style="margin-top:20px">
+      <h2>Approved invoices (used for duplicate checks)</h2>
+      <table><thead><tr><th>Supplier</th><th>Invoice no.</th><th>Date</th><th>Total</th><th>By</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+
+<script>
+const SAMPLES = ["01_clean_stationery.pdf","02_scanned_grounds_maintenance.pdf","03_arithmetic_error.pdf",
+  "04_duplicate_of_01.pdf","05_handwritten_amendment.pdf","06_credit_note.pdf","07_bank_details_changed.pdf",
+  "08_phone_photo.jpg","09_multi_page.pdf","10_foreign_currency.pdf","11_missing_details.pdf"];
+const FIELDS = [
+  ["document_type","Document type"],["vendor_name","Supplier"],["vendor_vat_number","Supplier VAT no."],
+  ["invoice_number","Invoice number"],["po_number","PO number"],["invoice_date","Invoice date"],["due_date","Due date"],
+  ["currency","Currency"],["subtotal","Subtotal","num"],["tax_rate_percent","VAT rate %","num"],["tax_amount","VAT","num"],
+  ["total","Total payable","num"],["bank_sort_code","Sort code"],["bank_account_number","Account number"]];
+const STATUS_TEXT = {
+  READY: ["Checks passed — verify against original", "All checks passed. Still glance at the document before approving."],
+  NEEDS_REVIEW: ["Needs a human look", "Check each warning below against the document before approving."],
+  BLOCKED: ["Do not pay", "Blocking problems found. This invoice can't be approved here; escalate it."]};
+const $ = id => document.getElementById(id);
+let current = null;
+
+fetch("/api/info").then(r => r.json()).then(i => {
+  $("mode").textContent = i.demo ? "Demo mode: only the test invoices below can be read" : "AI: " + i.extractor;
+});
+SAMPLES.forEach(s => {
+  const b = document.createElement("button"); b.textContent = s.replace(/^\d+_|\.(pdf|jpg|png)$/g, "").replace(/_/g, " ");
+  const type = s.endsWith(".jpg") ? "image/jpeg" : s.endsWith(".png") ? "image/png" : "application/pdf";
+  b.onclick = async () => { const blob = await (await fetch("/samples/" + s)).blob();
+    upload(new File([blob], s, {type})); };
+  $("samples").appendChild(b);
+});
+
+$("drop").onclick = () => $("file").click();
+$("drop").onkeydown = e => { if (e.key === "Enter" || e.key === " ") $("file").click(); };
+$("file").onchange = e => e.target.files[0] && upload(e.target.files[0]);
+["dragover","dragenter"].forEach(t => $("drop").addEventListener(t, e => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave","drop"].forEach(t => $("drop").addEventListener(t, e => { e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", e => e.dataTransfer.files[0] && upload(e.dataTransfer.files[0]));
+
+async function upload(file) {
+  const url = URL.createObjectURL(file);
+  $("preview").innerHTML = file.type === "application/pdf" ? `<iframe src="${url}" title="Invoice"></iframe>` : `<img src="${url}" alt="Invoice">`;
+  show("busy");
+  const r = await fetch("/api/extract", { method: "POST", body: file,
+    headers: { "Content-Type": file.type || "application/octet-stream", "X-Filename": encodeURIComponent(file.name) } });
+  const data = await r.json();
+  if (!r.ok) { show("empty"); $("empty").innerHTML = `<p class="err">${esc(data.error)}</p>`; return; }
+  render(data);
+}
+
+function render(data) {
+  current = data; show("result"); $("err").textContent = "";
+  const inv = data.invoice, checks = data.checks, st = checks.status;
+  $("banner").className = "banner " + st;
+  $("banner").innerHTML = STATUS_TEXT[st][0] + `<small>${STATUS_TEXT[st][1]}</small>`;
+  const order = {BLOCK:0, REVIEW:1, INFO:2};
+  $("issues").innerHTML = checks.issues.slice().sort((a,b) => order[a.severity]-order[b.severity])
+    .map(i => `<li class="${i.severity}"><b>${i.severity === "BLOCK" ? "Stop" : i.severity === "REVIEW" ? "Check" : "Note"}:</b> ${esc(i.message)}</li>`).join("");
+  const flag = {};
+  checks.issues.forEach(i => { if (i.severity !== "INFO" && (!flag[i.field] || i.severity === "BLOCK")) flag[i.field] = i.severity; });
+  $("fields").innerHTML = FIELDS.map(([k, label, t]) =>
+    `<label for="f_${k}">${label}</label><input id="f_${k}" data-k="${k}" data-t="${t||""}" class="${flag[k] ? "flag-"+flag[k] : ""}" value="${esc(inv[k] ?? "")}">`).join("");
+  $("lines").tBodies[0].innerHTML = (inv.line_items || []).map((l, i) => {
+    const f = flag[`line_items[${i}]`] ? "flag-" + flag[`line_items[${i}]`] : "";
+    return `<tr data-i="${i}"><td><input class="${f}" data-l="description" value="${esc(l.description ?? "")}"></td>` +
+      ["quantity","unit_price","line_total"].map(c => `<td class="num"><input class="${f}" data-l="${c}" value="${l[c] ?? ""}"></td>`).join("") + "</tr>";
+  }).join("");
+  $("meta").textContent = data.meta && data.meta.filename ? `${data.meta.filename} · read by ${data.meta.extractor}` : "";
+  $("approve").disabled = st === "BLOCKED";
+  $("approveHint").textContent = st === "BLOCKED" ? "Approval disabled: escalate to a supervisor." : st === "NEEDS_REVIEW" ? "A note is required." : "";
+}
+
+function collect() {
+  const inv = Object.assign({}, current.invoice);
+  document.querySelectorAll("#fields input").forEach(el => {
+    const v = el.value.trim(); inv[el.dataset.k] = v === "" ? null : el.dataset.t === "num" ? Number(v.replace(/[^0-9.\-]/g, "")) : v;
+  });
+  inv.line_items = [...document.querySelectorAll("#lines tbody tr")].map(tr => {
+    const o = {}; tr.querySelectorAll("input").forEach(el => { const v = el.value.trim();
+      o[el.dataset.l] = v === "" ? null : el.dataset.l === "description" ? v : Number(v.replace(/[^0-9.\-]/g, "")); });
+    return o; });
+  // An edited field is now the clerk's reading, not the AI's: drop the AI's confidence flag for it.
+  const conf = Object.assign({}, inv.field_confidence || {});
+  FIELDS.forEach(([k]) => { if (String(current.invoice[k] ?? "") !== String(inv[k] ?? "")) delete conf[k]; });
+  inv.field_confidence = conf;
+  return inv;
+}
+
+$("recheck").onclick = async () => {
+  const inv = collect(); inv._meta = current.meta;
+  const r = await fetch("/api/revalidate", { method: "POST", body: JSON.stringify(inv) , headers: { "Content-Type": "application/json" } });
+  render(await r.json());
+};
+
+$("approve").onclick = async () => {
+  const body = { invoice: collect(), clerk: $("clerk").value.trim(), note: $("note").value.trim() };
+  const r = await fetch("/api/approve", { method: "POST", body: JSON.stringify(body) , headers: { "Content-Type": "application/json" } });
+  const d = await r.json();
+  if (!r.ok) { $("err").textContent = d.error; return; }
+  $("err").textContent = ""; $("banner").className = "banner READY";
+  $("banner").innerHTML = `Approved by ${esc(d.clerk)}<small>Recorded at ${esc(d.approved_at)}</small>`;
+  $("approve").disabled = true; loadApproved();
+};
+
+async function loadApproved() {
+  const list = await (await fetch("/api/approved")).json();
+  $("approved").querySelector("tbody").innerHTML = list.slice().reverse().map(a =>
+    `<tr><td>${esc(a.vendor_name)}</td><td>${esc(a.invoice_number)}</td><td>${esc(a.invoice_date)}</td><td>£${Number(a.total).toFixed(2)}</td><td>${esc(a.clerk)}</td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">None yet</td></tr>`;
+}
+function show(id) { ["empty","busy","result"].forEach(x => $(x).classList.toggle("hidden", x !== id)); }
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+loadApproved();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "document_type": "invoice",
+  "vendor_name": "OFFICE SUPPLIES LIMITED",
+  "vendor_address": "12 Mill Lane, Leeds LS1 4AB",
+  "vendor_vat_number": "GB123456789",
+  "invoice_number": "INV 10421",
+  "po_number": "PO-55821",
+  "invoice_date": "2026-11-03",
+  "due_date": null,
+  "payment_terms": null,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Copier paper A4 (box)",
+      "quantity": 20,
+      "unit_price": 4.5,
+      "line_total": 90
+    },
+    {
+      "description": "Pens black (box 50)",
+      "quantity": 10,
+      "unit_price": 2.4,
+      "line_total": 24
+    },
+    {
+      "description": "Toner HP 26A",
+      "quantity": 2,
+      "unit_price": 68,
+      "line_total": 136
+    }
+  ],
+  "subtotal": 250,
+  "tax_rate_percent": null,
+  "tax_amount": 50,
+  "total": 300,
+  "bank_sort_code": "20-00-00",
+  "bank_account_number": "12345678",
+  "field_confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "subtotal": "high",
+    "tax_amount": "high",
+    "total": "high"
+  },
+  "reader_notes": [
+    "Marked 'INVOICE (COPY)' with an overdue payment reminder."
+  ]
+}
